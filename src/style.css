@@ -143,3 +143,89 @@
     color: #000000;
   }
 }
+
+/* Hero & Navbar Load Animations */
+@keyframes heroFadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPhoneRise {
+  0% {
+    opacity: 0;
+    transform: translateY(56px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroPhoneFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-nav-enter {
+  opacity: 0;
+  animation: heroFadeDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.animate-hero-title {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.animate-hero-subtitle {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.animate-hero-cta {
+  opacity: 0;
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+.animate-hero-phone {
+  opacity: 0;
+  animation: heroPhoneRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.animate-hero-phone-float {
+  animation: heroPhoneFloat 4s ease-in-out 1.35s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nav-enter,
+  .animate-hero-title,
+  .animate-hero-subtitle,
+  .animate-hero-cta,
+  .animate-hero-phone,
+  .animate-hero-phone-float {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}

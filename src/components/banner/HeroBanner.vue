@@ -1,45 +1,46 @@
 <script setup>
 import { computed } from 'vue'
 import defaultDesktopBanner from '../../images/postx-desktop-hero-banner.webp.webp'
-import defaultMobileBanner from '../../images/postx-mobile-hero-banner.webp'
+import mobileLoginMockup from '../../images/postx-hero-banner-image.webp'
 import { activeDevice } from '../../composables/useDevicePreview.js'
 
-const props = defineProps({
+defineProps({
   desktopImage: {
     type: String,
     default: defaultDesktopBanner,
   },
   mobileImage: {
     type: String,
-    default: defaultMobileBanner,
+    default: mobileLoginMockup,
   },
   imageAlt: {
     type: String,
-    default: 'PostX Hero Banner',
+    default: 'PostX mobile login screen mockup',
   },
   title: {
     type: String,
-    default: 'From First Click to Final Sale.',
-  },
-  highlightedTitle: {
-    type: String,
-    default: 'One Platform for Every Conversation.',
+    default: 'From First Click to Final Sale. One Platform for Every Conversation.',
   },
   subtitle: {
     type: String,
-    default: '',
+    default:
+      'PostX unifies WhatsApp, social media, live chat, and AI-powered assistants into a single command centre - purpose-built for motor dealerships and beyond. Publish content, manage every message, generate leads, and turn conversations into sales.',
   },
-  ctaText: {
+  primaryCtaText: {
     type: String,
-    default: 'Learn more',
+    default: 'Book Demo',
   },
-  ctaHref: {
+  primaryCtaHref: {
+    type: String,
+    default: '#contact',
+  },
+  secondaryCtaText: {
+    type: String,
+    default: 'Explore Features',
+  },
+  secondaryCtaHref: {
     type: String,
     default: '#what-is-postx',
-  },
-  showCta: {
-    type: Boolean,
-    default: true,
   },
 })
 
@@ -57,93 +58,84 @@ const mobileVisibilityClass = computed(() => {
 </script>
 
 <template>
-  <section class="w-full px-4 sm:px-6 lg:px-8 font-poppins">
-    <div class="max-w-[1600px] mx-auto">
-      <!-- Desktop & Tablet Banner -->
-      <div :class="desktopVisibilityClass" class="relative w-full">
+  <section class="w-full font-poppins !mt-0">
+    <!-- Desktop & Tablet Banner -->
+    <div :class="desktopVisibilityClass" class="px-[20px]">
+      <div class="max-w-[1600px] mx-auto relative w-full">
         <img
           :src="desktopImage"
           :alt="imageAlt"
           class="w-full h-auto block select-none"
         />
 
-        <!-- Content Overlay positioned inside the rounded card area (below transparent top cutout) -->
         <div
           class="absolute inset-x-0 bottom-0 top-[14%] flex items-center px-8 md:px-12 lg:px-16 xl:px-20"
         >
           <div class="max-w-[54%] lg:max-w-[50%] flex flex-col items-start gap-4 lg:gap-6">
-            <slot name="title">
-              <h1
-                class="font-poppins font-medium text-black text-2xl md:text-3xl lg:text-4xl xl:text-[46px] leading-[1.2] tracking-tight"
-              >
-                {{ title }}
-                <span v-if="highlightedTitle" class="text-primary">
-                  {{ ' ' + highlightedTitle }}
-                </span>
-              </h1>
-            </slot>
-
-            <p
-              v-if="subtitle"
-              class="text-sm lg:text-base text-neutral-700 font-normal max-w-lg"
+            <h1
+              class="font-poppins font-medium text-black text-2xl md:text-3xl lg:text-4xl xl:text-[46px] leading-[1.2] tracking-tight"
             >
+              {{ title }}
+            </h1>
+            <p class="text-sm lg:text-base text-neutral-700 font-normal max-w-lg">
               {{ subtitle }}
             </p>
-
-            <slot name="cta">
-              <a
-                v-if="showCta"
-                :href="ctaHref"
-                class="btn btn-primary"
-              >
-                {{ ctaText }}
+            <div class="flex flex-wrap items-center gap-3">
+              <a :href="primaryCtaHref" class="btn btn-primary">
+                {{ primaryCtaText }}
               </a>
-            </slot>
+              <a :href="secondaryCtaHref" class="btn btn-primary-outline">
+                {{ secondaryCtaText }}
+              </a>
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Mobile Banner (Poppins Medium 16px) -->
-      <div :class="mobileVisibilityClass" class="relative w-full">
-        <img
-          :src="mobileImage"
-          :alt="imageAlt"
-          class="w-full h-auto block select-none"
-        />
+    <!-- Mobile Hero (Gradient + Centered Copy + Dual CTAs + Phone Mockup) -->
+    <div
+      :class="mobileVisibilityClass"
+      class="relative w-full -mt-20 pt-28 px-[20px]"
+      style="background: linear-gradient(180deg, #16B0CC 0%, #38BAD3 38%, #8DD8E6 68%, #FFFFFF 94%);"
+    >
+      <div class="flex flex-col items-center text-center gap-4">
+        <h1 class="animate-hero-title font-poppins font-medium text-white !text-[32px] leading-[36px] tracking-tight max-w-[340px]">
+          {{ title }}
+        </h1>
 
-        <!-- Content Overlay positioned inside the rounded card area on the left -->
-        <div
-          class="absolute inset-x-0 bottom-0 top-[10%] flex items-center px-5"
-        >
-          <div class="max-w-[58%] flex flex-col items-start gap-3">
-            <slot name="mobile-title">
-              <h1
-                class="font-poppins font-medium text-[16px] leading-[1.35] text-black tracking-tight"
-              >
-                {{ title }}
-                <span v-if="highlightedTitle" class="text-primary">
-                  {{ ' ' + highlightedTitle }}
-                </span>
-              </h1>
-            </slot>
+        <p class="animate-hero-subtitle text-[13px] leading-[1.6] font-normal text-white/95 max-w-[340px]">
+          {{ subtitle }}
+        </p>
 
-            <p
-              v-if="subtitle"
-              class="text-xs text-neutral-700 font-normal"
-            >
-              {{ subtitle }}
-            </p>
+        <!-- Dual Pill CTAs -->
+        <div class="animate-hero-cta flex flex-wrap items-center justify-center gap-3 mt-2 w-full">
+          <a
+            :href="primaryCtaHref"
+            class="btn bg-white text-primary hover:bg-neutral-100 !px-6 !py-3.5 text-[13px] font-medium shadow-sm"
+          >
+            {{ primaryCtaText }}
+          </a>
+          <a
+            :href="secondaryCtaHref"
+            class="btn bg-black/20 text-white border border-white/20 hover:bg-black/30 !px-6 !py-3.5 text-[13px] font-medium"
+          >
+            {{ secondaryCtaText }}
+          </a>
+        </div>
 
-            <slot name="mobile-cta">
-              <a
-                v-if="showCta"
-                :href="ctaHref"
-                class="btn btn-primary"
-              >
-                {{ ctaText }}
-              </a>
-            </slot>
-          </div>
+        <!-- Phone Mockup with Bottom Fade to White -->
+        <div class="animate-hero-phone relative w-full mx-auto mt-6 flex justify-center">
+          <img
+            :src="mobileImage"
+            :alt="imageAlt"
+            class="animate-hero-phone-float h-[560px] w-auto max-w-none object-contain block select-none"
+          />
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-20"
+            style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 100%);"
+          />
         </div>
       </div>
     </div>

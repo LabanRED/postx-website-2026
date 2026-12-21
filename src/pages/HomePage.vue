@@ -276,66 +276,9 @@ const businessSetupServices = [
     <!-- Hero Banner (Reusable Component) -->
     <HeroBanner />
 
-    <!-- What is PostX? Section -->
-    <section
-      id="what-is-postx"
-      class="w-full font-poppins"
-      :class="
-        isMobileMode
-          ? 'px-5'
-          : isDesktopOrTabletMode
-            ? 'px-6 lg:px-8 py-12 lg:py-16'
-            : 'px-5 md:px-6 lg:px-8 py-8 md:py-12 lg:py-16'
-      "
-    >
-      <div class="max-w-3xl mx-auto flex flex-col items-center">
-        <h2
-          class="font-poppins font-medium text-black text-center tracking-tight"
-          :class="
-            isMobileMode
-              ? 'text-[22px] mb-4'
-              : isDesktopOrTabletMode
-                ? 'text-3xl lg:text-[40px] mb-5'
-                : 'text-[22px] md:text-3xl lg:text-[40px] mb-4 md:mb-5'
-          "
-        >
-          What is Post<span class="text-primary">X</span>?
-        </h2>
-
-        <p
-          class="leading-[1.7] w-full"
-          :class="
-            isMobileMode
-              ? 'text-left mb-7'
-              : isDesktopOrTabletMode
-                ? 'text-center mb-8'
-                : 'text-left md:text-center mb-7 md:mb-8'
-          "
-        >
-          PostX unifies WhatsApp, social media, live chat, and AI-powered assistants
-          into a single command centre - purpose-built for motor dealerships and
-          beyond. Publish content, manage every message, generate leads, and turn
-          conversations into sales.
-        </p>
-
-        <a
-          href="#contact"
-          class="btn btn-primary"
-          :class="
-            isMobileMode
-              ? 'w-full'
-              : isDesktopOrTabletMode
-                ? 'w-auto'
-                : 'w-full md:w-auto'
-          "
-        >
-          Book Your Demo
-        </a>
-      </div>
-    </section>
-
     <!-- Proprietary R-E-D Product Section -->
     <section
+      id="what-is-postx"
       class="w-full font-poppins"
       :class="
         isMobileMode

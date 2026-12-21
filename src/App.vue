@@ -8,7 +8,7 @@ import FramesPage from './pages/FramesPage.vue'
 import ReviewsPage from './pages/ReviewsPage.vue'
 import LiveChatAIPage from './pages/LiveChatAIPage.vue'
 import Footer from './components/footer/Footer.vue'
-import { activeDevice } from './composables/useDevicePreview.js'
+import { activeDevice, isMobileMenuOpen, isScrolled } from './composables/useDevicePreview.js'
 
 const pageMap = {
   '#unified-inbox': UnifiedInboxPage,
@@ -40,9 +40,18 @@ const syncHash = () => {
   }
 }
 
+const handleScroll = () => {
+  const scrollTop =
+    isMobilePreview.value && scrollContainerRef.value
+      ? scrollContainerRef.value.scrollTop
+      : window.scrollY
+  isScrolled.value = scrollTop > 10
+}
+
 onMounted(() => {
   syncHash()
   window.addEventListener('hashchange', syncHash)
+  window.addEventListener('scroll', handleScroll, { passive: true })
   desktopMediaQuery = window.matchMedia('(min-width: 768px)')
   isDesktopViewport.value = desktopMediaQuery.matches
   desktopMediaQuery.addEventListener('change', handleViewportChange)
@@ -50,10 +59,12 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', syncHash)
+  window.removeEventListener('scroll', handleScroll)
   desktopMediaQuery?.removeEventListener('change', handleViewportChange)
 })
 
 const activePage = computed(() => pageMap[currentHash.value] || HomePage)
+const isHomePage = computed(() => activePage.value === HomePage)
 const isMobilePreview = computed(
   () => activeDevice.value === 'mobile' && isDesktopViewport.value
 )
@@ -129,7 +140,8 @@ const titaniumFrameStyle = computed(() =>
           <div
             v-if="isMobilePreview"
             aria-hidden="true"
-            class="h-[44px] shrink-0 bg-white flex items-center justify-center relative z-[60] select-none"
+            class="h-[44px] shrink-0 flex items-center justify-center relative z-[60] select-none transition-colors duration-250"
+            :class="isMobileMenuOpen ? 'bg-[#F5F5F5]' : (isHomePage ? 'bg-[#16B0CC]' : 'bg-white')"
           >
             <div class="w-[104px] h-[28px] bg-black rounded-full flex items-center justify-end pr-2.5 shadow-inner">
               <span class="w-[11px] h-[11px] rounded-full bg-[#0f172a] ring-1 ring-white/10 flex items-center justify-center">
@@ -148,6 +160,7 @@ const titaniumFrameStyle = computed(() =>
                 : 'w-full min-h-screen'
             "
             :data-device="activeDevice"
+            @scroll="handleScroll"
           >
             <!-- 1. Floating Pill Navbar -->
             <Header />

@@ -2,6 +2,8 @@ import { ref } from 'vue'
 
 // Preview mode locked to 'mobile'
 export const activeDevice = ref('mobile')
+export const isMobileMenuOpen = ref(false)
+export const isScrolled = ref(false)
 
 // Only show in local development or if hostname is localhost
 export const isLocal = ref(
