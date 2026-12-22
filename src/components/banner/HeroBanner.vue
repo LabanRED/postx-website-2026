@@ -124,8 +124,8 @@ const mobileVisibilityClass = computed(() => {
           </a>
         </div>
 
-        <!-- Phone Mockup with Bottom Fade to White -->
-        <div class="animate-hero-phone relative w-full mx-auto mt-6 flex justify-center">
+        <!-- Phone Mockup with Bottom Fade to White (Full-bleed to right edge) -->
+        <div class="animate-hero-phone relative -mx-[20px] w-[calc(100%+40px)] mt-6 flex justify-end overflow-hidden">
           <img
             :src="mobileImage"
             :alt="imageAlt"
