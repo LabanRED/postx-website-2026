@@ -21,7 +21,7 @@ import approveLiveImg from '../images/vw-postx-approve-before-goes-live-post.BE_
 import controlledAccessImg from '../images/vw-postx-controlled-access-post.CqR5eiUV.webp'
 import aiModerationImg from '../images/postx-ai-moderation-post.BIKq5GEB.webp'
 import fullAuditTrailImg from '../images/postx-full-audit-trail.WFDUWwrZ.webp'
-import mobileAppMockupImg from '../images/postx-mobile-login-screen-mockup.webp'
+import mobileAppMockupImg from '../images/postx-app-download-mockup.webp'
 import googlePlayBadge from '../images/postx-getitongoogleplay_badge.webp'
 import appStoreBadge from '../images/postx-download-on-the-appstore_badge.webp'
 import intelligentConversationsIcon from '../images/intelligent-coversations.svg'
@@ -50,7 +50,9 @@ const isDesktopOrTabletMode = computed(
 
 const proprietaryCardsRef = ref(null)
 const proprietaryCardsVisible = ref(false)
+const pocketSectionRef = ref(null)
 let proprietaryObserver = null
+let pocketObserver = null
 
 onMounted(() => {
   if (typeof IntersectionObserver !== 'undefined' && proprietaryCardsRef.value) {
@@ -67,10 +69,36 @@ onMounted(() => {
   } else {
     proprietaryCardsVisible.value = true
   }
+
+  if (typeof IntersectionObserver !== 'undefined' && pocketSectionRef.value) {
+    const scrollRoot = pocketSectionRef.value.closest('[data-device]')
+    const rootEl =
+      scrollRoot && scrollRoot.scrollHeight > scrollRoot.clientHeight ? scrollRoot : null
+    const items = pocketSectionRef.value.querySelectorAll('[data-pocket-reveal]')
+
+    pocketObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+          } else {
+            entry.target.classList.remove('is-visible')
+          }
+        })
+      },
+      {
+        root: rootEl,
+        threshold: 0.15,
+      }
+    )
+
+    items.forEach((el) => pocketObserver.observe(el))
+  }
 })
 
 onBeforeUnmount(() => {
   proprietaryObserver?.disconnect()
+  pocketObserver?.disconnect()
 })
 
 const proprietaryFeatures = [
@@ -625,72 +653,65 @@ const businessSetupServices = [
             : 'px-5 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
-      <div class="max-w-[1600px] mx-auto">
+      <div ref="pocketSectionRef" class="max-w-[1600px] mx-auto">
         <div
-          class="grid"
+          class="bg-white rounded-[30px] shadow-[0_0_80px_rgba(0,0,0,0.12)] overflow-hidden"
           :class="
             isMobileMode
-              ? 'grid-cols-1 gap-8 items-center'
+              ? 'flex flex-col items-center px-6 pt-10 pb-0'
               : isDesktopOrTabletMode
-                ? 'grid-cols-2 gap-12 lg:gap-16 items-stretch'
-                : 'grid-cols-1 gap-8 items-center md:grid-cols-2 md:gap-12 lg:gap-16 md:items-stretch'
+                ? 'grid grid-cols-2 gap-12 lg:gap-16 items-stretch p-10 lg:p-14'
+                : 'flex flex-col items-center px-6 pt-10 pb-0 md:grid md:grid-cols-2 md:gap-12 lg:gap-16 md:items-stretch md:p-10 lg:p-14'
           "
         >
-          <!-- Phone Mockup Image (full height of section on desktop/tablet) -->
-          <div class="flex justify-center items-center h-full">
-            <img
-              :src="mobileAppMockupImg"
-              alt="PostX Mobile App"
-              loading="lazy"
-              class="w-full h-auto object-contain select-none"
-              :class="
-                isMobileMode
-                  ? 'max-w-[340px]'
-                  : isDesktopOrTabletMode
-                    ? 'h-full max-h-[680px] w-full'
-                    : 'max-w-[340px] md:max-w-none md:h-full md:max-h-[680px]'
-              "
-            />
-          </div>
-
           <!-- Content -->
-          <div class="flex flex-col items-start text-left">
+          <div
+            class="flex flex-col w-full"
+            :class="
+              isMobileMode
+                ? 'items-center text-center'
+                : isDesktopOrTabletMode
+                  ? 'items-start text-left justify-center'
+                  : 'items-center text-center md:items-start md:text-left md:justify-center'
+            "
+          >
             <h2
-              class="font-poppins font-medium text-black tracking-tight leading-[1.2]"
+              data-pocket-reveal
+              class="scroll-reveal font-poppins font-medium text-black tracking-tight leading-[1.2]"
               :class="
                 isMobileMode
-                  ? 'text-[22px] mb-4'
+                  ? 'mb-5'
                   : isDesktopOrTabletMode
                     ? 'text-3xl lg:text-[40px] mb-5'
-                    : 'text-[22px] md:text-3xl lg:text-[40px] mb-4 md:mb-5'
+                    : 'mb-5 md:text-3xl lg:text-[40px]'
               "
             >
-              Post<span class="text-primary">X</span> inbox and your content,<br />
-              in your pocket
+              Post<span class="text-primary">X</span> inbox and your content, that fits in your pocket
             </h2>
 
-            <p class="leading-[1.7] mb-6 max-w-xl">
+            <p data-pocket-reveal class="scroll-reveal leading-[1.7] mb-7 text-neutral-700 max-w-xl">
               The PostX mobile app gives your team the same control away from the
               desk. Reply to a customer from the floor, approve a post between
               meetings, or take a photo and send it for approval in under a minute.
             </p>
 
-            <ul class="space-y-3 mb-7">
+            <ul class="w-full space-y-3.5 mb-8 text-left">
               <li
                 v-for="bullet in mobileAppBullets"
                 :key="bullet"
-                class="flex items-start gap-3 text-[14px] md:text-[15px] text-neutral-800 leading-snug"
+                data-pocket-reveal
+                class="scroll-reveal flex items-start gap-3 text-[14px] md:text-[15px] text-neutral-800 leading-snug"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                 <span>{{ bullet }}</span>
               </li>
             </ul>
 
-            <p class="font-medium mb-3">
-              Download the app today.
+            <p data-pocket-reveal class="scroll-reveal font-medium text-neutral-900 mb-4">
+              Download the app
             </p>
 
-            <div class="flex flex-wrap items-center gap-3">
+            <div data-pocket-reveal class="scroll-reveal flex items-center justify-center md:justify-start gap-3 mb-5">
               <a
                 href="#google-play"
                 aria-label="Get it on Google Play"
@@ -717,6 +738,27 @@ const businessSetupServices = [
                 />
               </a>
             </div>
+
+            <p data-pocket-reveal class="scroll-reveal !text-[13px] leading-[1.6] text-neutral-700 max-w-sm mb-8">
+              Available on both iOS and Android for seamless access to your inbox and posts. Real-time notifications, and secure chat.
+            </p>
+          </div>
+
+          <!-- Phone Mockup Image (flush full-width at bottom of card on mobile) -->
+          <div data-pocket-reveal class="scroll-reveal flex justify-center items-end -mx-6 w-[calc(100%+48px)] md:mx-0 md:w-full">
+            <img
+              :src="mobileAppMockupImg"
+              alt="PostX Mobile App"
+              loading="lazy"
+              class="w-full h-auto object-contain block select-none"
+              :class="
+                isMobileMode
+                  ? 'w-full'
+                  : isDesktopOrTabletMode
+                    ? 'max-h-[640px] w-full'
+                    : 'w-full md:max-h-[640px]'
+              "
+            />
           </div>
         </div>
       </div>
@@ -944,13 +986,13 @@ const businessSetupServices = [
               :src="clientsWhoTrustImg"
               alt="Hundreds of South African motor dealers using PostX"
               loading="lazy"
-              class="w-full h-auto object-cover select-none"
+              class="w-full object-cover select-none"
               :class="
                 isMobileMode
-                  ? 'rounded-[24px]'
+                  ? 'h-[250px] rounded-[24px]'
                   : isDesktopOrTabletMode
-                    ? 'rounded-[30px]'
-                    : 'rounded-[24px] md:rounded-[30px]'
+                    ? 'h-auto rounded-[30px]'
+                    : 'h-[250px] md:h-auto rounded-[24px] md:rounded-[30px]'
               "
             />
           </div>

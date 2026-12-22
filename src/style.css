@@ -13,11 +13,12 @@
     color-scheme: light only;
     --primary: #00A5C5;
     --secondary: #2C8799;
+    --body-bg: #f7f6f5;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #ffffff;
+    background-color: var(--body-bg, #f7f6f5);
     color: #000000;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -60,9 +61,25 @@
     font-size: 14px;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+  }
+
   section {
     margin-block: 30px;
-    scroll-margin-top: 136px;
+    scroll-margin-top: 84px;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 768px) {
+    section {
+      scroll-margin-top: 136px;
+    }
+  }
+
+  [data-device="mobile"] section {
+    scroll-margin-top: 84px;
   }
 
   main section:not(:first-of-type) {

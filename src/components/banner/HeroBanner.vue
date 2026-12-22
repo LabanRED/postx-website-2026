@@ -97,7 +97,7 @@ const mobileVisibilityClass = computed(() => {
     <div
       :class="mobileVisibilityClass"
       class="relative w-full -mt-20 pt-28 px-[20px]"
-      style="background: linear-gradient(180deg, #16B0CC 0%, #38BAD3 38%, #8DD8E6 68%, #FFFFFF 94%);"
+      style="background: linear-gradient(180deg, #16B0CC 0%, #38BAD3 38%, #8DD8E6 68%, #f7f6f5 94%);"
     >
       <div class="flex flex-col items-center text-center gap-4">
         <h1 class="animate-hero-title font-poppins font-medium text-white !text-[32px] leading-[36px] tracking-tight max-w-[340px]">
@@ -134,7 +134,7 @@ const mobileVisibilityClass = computed(() => {
           <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 bottom-0 h-20"
-            style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 100%);"
+            style="background: linear-gradient(180deg, rgba(247,246,245,0) 0%, #f7f6f5 100%);"
           />
         </div>
       </div>

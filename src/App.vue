@@ -52,14 +52,15 @@ const setupScrollReveal = () => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible')
-          revealObserver?.unobserve(entry.target)
+        } else {
+          entry.target.classList.remove('is-visible')
         }
       })
     },
     {
       root: isMobilePreview.value ? scrollContainerRef.value : null,
       threshold: 0.08,
-      rootMargin: '0px 0px -30px 0px',
+      rootMargin: '0px 0px -20px 0px',
     }
   )
 
@@ -128,7 +129,7 @@ const titaniumFrameStyle = computed(() =>
     :class="
       isMobilePreview
         ? 'h-dvh overflow-hidden justify-center bg-neutral-200 p-3 sm:p-5'
-        : 'min-h-screen bg-white overflow-x-clip'
+        : 'min-h-screen bg-[#f7f6f5] overflow-x-clip'
     "
   >
     <!-- iPhone 17 Pro Titanium Chassis (Mobile Preview) / Full-Width Wrapper -->
@@ -172,7 +173,7 @@ const titaniumFrameStyle = computed(() =>
       >
         <!-- Inner Display Screen -->
         <div
-          class="bg-white flex flex-col relative transition-all duration-300"
+          class="bg-[#f7f6f5] flex flex-col relative transition-all duration-300"
           :class="
             isMobilePreview
               ? 'rounded-[44px] flex-1 min-h-0 overflow-hidden'
@@ -196,10 +197,10 @@ const titaniumFrameStyle = computed(() =>
           <!-- Scrollable Website Viewport -->
           <div
             ref="scrollContainerRef"
-            class="bg-white flex flex-col relative"
+            class="bg-[#f7f6f5] flex flex-col relative scroll-smooth"
             :class="
               isMobilePreview
-                ? 'flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+                ? 'flex-1 min-h-0 overflow-y-auto overflow-x-hidden snap-y snap-proximity [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
                 : 'w-full min-h-screen'
             "
             :data-device="activeDevice"
@@ -221,7 +222,7 @@ const titaniumFrameStyle = computed(() =>
           <div
             v-if="isMobilePreview"
             aria-hidden="true"
-            class="h-[20px] shrink-0 bg-white flex items-center justify-center select-none"
+            class="h-[20px] shrink-0 bg-[#f7f6f5] flex items-center justify-center select-none"
           >
             <span class="w-[118px] h-[4px] rounded-full bg-neutral-900/80" />
           </div>

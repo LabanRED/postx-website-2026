@@ -51,11 +51,23 @@ const isDesktopOrTabletMode = computed(
         <span class="block text-black font-normal">dealers country wide.</span>
       </h2>
 
-      <!-- Infinite Marquee with Left/Right Edge Fade -->
-      <div
-        v-if="!isExpanded"
-        class="w-full overflow-hidden relative brand-fade-mask"
+      <!-- Marquee / Expanded All-Brands Grid with Smooth Fade Transition -->
+      <transition
+        mode="out-in"
+        enter-active-class="transition duration-300 ease-out"
+        enter-from-class="opacity-0 translate-y-2"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-200 ease-in"
+        leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-2"
       >
+        <!-- Infinite Marquee with Left/Right Edge Fade -->
+        <div
+          v-if="!isExpanded"
+          key="marquee"
+          class="w-full flex flex-col items-center"
+        >
+          <div class="w-full overflow-hidden relative brand-fade-mask">
         <div
           class="flex w-max items-center animate-brand-marquee hover:[animation-play-state:paused]"
           :class="
@@ -109,55 +121,84 @@ const isDesktopOrTabletMode = computed(
             />
           </div>
         </div>
-      </div>
+          </div>
 
-      <!-- Expanded All-Brands Grid (toggled via chevron) -->
-      <div
-        v-else
-        class="w-full grid items-center justify-items-center gap-6"
-        :class="
-          isMobileMode
-            ? 'grid-cols-3'
-            : isDesktopOrTabletMode
-              ? 'grid-cols-4 md:grid-cols-6 lg:grid-cols-8'
-              : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8'
-        "
-      >
-        <div
-          v-for="logo in logos"
-          :key="`grid-${logo.name}`"
-          class="flex items-center justify-center p-2"
-        >
-          <img
-            :src="logo.src"
-            :alt="logo.name"
-            loading="lazy"
-            class="h-[52px] w-auto max-w-[160px] object-contain grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300 select-none"
-          />
+          <!-- Down Chevron Toggle -->
+          <button
+            type="button"
+            class="mt-6 p-2 text-neutral-500 hover:text-primary transition-colors cursor-pointer focus:outline-none"
+            :aria-expanded="isExpanded"
+            aria-label="View all brand logos"
+            @click="isExpanded = true"
+          >
+            <svg
+              class="w-5 h-5 transition-transform duration-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
         </div>
-      </div>
 
-      <!-- Down Chevron Toggle -->
-      <button
-        type="button"
-        class="mt-6 p-2 text-neutral-500 hover:text-primary transition-colors cursor-pointer focus:outline-none"
-        :aria-expanded="isExpanded"
-        :aria-label="isExpanded ? 'Collapse brand logos' : 'View all brand logos'"
-        @click="isExpanded = !isExpanded"
-      >
-        <svg
-          class="w-5 h-5 transition-transform duration-300"
-          :class="{ 'rotate-180': isExpanded }"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+        <!-- Expanded All-Brands Grid with Sticky Hovering Close Chevron -->
+        <div
+          v-else
+          key="expanded"
+          class="w-full relative flex flex-col items-center"
         >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </button>
+          <div
+            class="w-full grid items-center justify-items-center gap-6"
+            :class="
+              isMobileMode
+                ? 'grid-cols-3'
+                : isDesktopOrTabletMode
+                  ? 'grid-cols-4 md:grid-cols-6 lg:grid-cols-8'
+                  : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8'
+            "
+          >
+            <div
+              v-for="logo in logos"
+              :key="`grid-${logo.name}`"
+              class="flex items-center justify-center p-2"
+            >
+              <img
+                :src="logo.src"
+                :alt="logo.name"
+                loading="lazy"
+                class="h-[52px] w-auto max-w-[160px] object-contain grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300 select-none"
+              />
+            </div>
+          </div>
+
+          <!-- Sticky Hovering Up-Chevron (tracks scroll until end of list) -->
+          <div class="sticky bottom-5 z-20 mt-6 flex justify-center pointer-events-none">
+            <button
+              type="button"
+              class="pointer-events-auto flex items-center justify-center w-10 h-10 rounded-full bg-white/95 backdrop-blur-md border border-neutral-200 shadow-[0_6px_20px_rgba(0,0,0,0.12)] text-neutral-700 hover:text-primary hover:border-primary/40 transition-all duration-200 cursor-pointer focus:outline-none"
+              :aria-expanded="isExpanded"
+              aria-label="Collapse brand logos"
+              @click="isExpanded = false"
+            >
+              <svg
+                class="w-5 h-5 rotate-180"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </transition>
     </div>
   </section>
 </template>

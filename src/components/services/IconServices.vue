@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { activeDevice } from '../../composables/useDevicePreview.js'
 
 defineProps({
@@ -29,10 +29,44 @@ const isMobileMode = computed(() => activeDevice.value === 'mobile')
 const isDesktopOrTabletMode = computed(
   () => activeDevice.value === 'desktop' || activeDevice.value === 'tablet'
 )
+
+const containerRef = ref(null)
+let revealObserver = null
+
+onMounted(() => {
+  if (typeof IntersectionObserver !== 'undefined' && containerRef.value) {
+    const scrollRoot = containerRef.value.closest('[data-device]')
+    const rootEl =
+      scrollRoot && scrollRoot.scrollHeight > scrollRoot.clientHeight ? scrollRoot : null
+    const items = containerRef.value.querySelectorAll('[data-service-reveal]')
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+          } else {
+            entry.target.classList.remove('is-visible')
+          }
+        })
+      },
+      {
+        root: rootEl,
+        threshold: 0.15,
+      }
+    )
+
+    items.forEach((el) => revealObserver.observe(el))
+  }
+})
+
+onBeforeUnmount(() => {
+  revealObserver?.disconnect()
+})
 </script>
 
 <template>
-  <div class="w-full font-poppins">
+  <div ref="containerRef" class="w-full font-poppins">
     <!-- Mobile Stacked Layout -->
     <div
       class="flex-col items-start text-left"
@@ -44,10 +78,10 @@ const isDesktopOrTabletMode = computed(
             : 'flex md:hidden'
       "
     >
-      <h2 class="font-poppins font-medium text-[24px] text-black leading-[1.2] tracking-tight mb-2">
+      <h2 data-service-reveal class="scroll-reveal font-poppins font-medium text-[24px] text-black leading-[1.2] tracking-tight mb-2">
         {{ title }}
       </h2>
-      <p v-if="subtitle" class="text-neutral-600 leading-[1.6] mb-8">
+      <p v-if="subtitle" data-service-reveal class="scroll-reveal text-neutral-600 leading-[1.6] mb-8">
         {{ subtitle }}
       </p>
 
@@ -55,7 +89,8 @@ const isDesktopOrTabletMode = computed(
         <div
           v-for="item in items"
           :key="`mobile-svc-${item.title}`"
-          class="flex flex-col items-start"
+          data-service-reveal
+          class="scroll-reveal flex flex-col items-start"
         >
           <img
             :src="item.icon"
@@ -72,7 +107,7 @@ const isDesktopOrTabletMode = computed(
         </div>
       </div>
 
-      <div class="w-full flex justify-center">
+      <div data-service-reveal class="scroll-reveal w-full flex justify-center">
         <img
           :src="image"
           :alt="imageAlt"
