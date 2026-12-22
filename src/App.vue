@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Header from './components/header/Header.vue'
 import HomePage from './pages/HomePage.vue'
 import UnifiedInboxPage from './pages/UnifiedInboxPage.vue'
@@ -25,8 +25,45 @@ const isDesktopViewport = ref(
 )
 
 let desktopMediaQuery = null
+let revealObserver = null
 const handleViewportChange = (e) => {
   isDesktopViewport.value = e.matches
+}
+
+const setupScrollReveal = () => {
+  revealObserver?.disconnect()
+  if (typeof window === 'undefined' || !scrollContainerRef.value) return
+
+  const sections = Array.from(scrollContainerRef.value.querySelectorAll('main section'))
+  // Skip the first hero section on HomePage since it has its own load-in animation
+  const targets = isHomePage.value ? sections.slice(1) : sections
+
+  if (typeof IntersectionObserver === 'undefined') {
+    targets.forEach((el) => el.classList.add('is-visible'))
+    return
+  }
+
+  targets.forEach((el) => {
+    el.classList.add('scroll-reveal')
+  })
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          revealObserver?.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      root: isMobilePreview.value ? scrollContainerRef.value : null,
+      threshold: 0.08,
+      rootMargin: '0px 0px -30px 0px',
+    }
+  )
+
+  targets.forEach((el) => revealObserver.observe(el))
 }
 
 const syncHash = () => {
@@ -55,12 +92,14 @@ onMounted(() => {
   desktopMediaQuery = window.matchMedia('(min-width: 768px)')
   isDesktopViewport.value = desktopMediaQuery.matches
   desktopMediaQuery.addEventListener('change', handleViewportChange)
+  nextTick(setupScrollReveal)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', syncHash)
   window.removeEventListener('scroll', handleScroll)
   desktopMediaQuery?.removeEventListener('change', handleViewportChange)
+  revealObserver?.disconnect()
 })
 
 const activePage = computed(() => pageMap[currentHash.value] || HomePage)
@@ -68,6 +107,10 @@ const isHomePage = computed(() => activePage.value === HomePage)
 const isMobilePreview = computed(
   () => activeDevice.value === 'mobile' && isDesktopViewport.value
 )
+
+watch([activePage, isMobilePreview], () => {
+  nextTick(setupScrollReveal)
+})
 
 const titaniumFrameStyle = computed(() =>
   isMobilePreview.value

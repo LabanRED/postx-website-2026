@@ -64,6 +64,10 @@
     margin-block: 30px;
     scroll-margin-top: 136px;
   }
+
+  main section:not(:first-of-type) {
+    padding-block: 1rem;
+  }
 }
 
 /* Button Layouts & Styles */
@@ -154,6 +158,7 @@
     opacity: 0;
     transform: translateY(-16px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -165,6 +170,7 @@
     opacity: 0;
     transform: translateY(24px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -176,6 +182,7 @@
     opacity: 0;
     transform: translateY(56px) scale(0.96);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -183,10 +190,12 @@
 }
 
 @keyframes heroPhoneFloat {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -221,15 +230,33 @@
   animation: heroPhoneFloat 4s ease-in-out 1.35s infinite;
 }
 
+/* Global Scroll Reveal for Sections & Cards */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   .animate-nav-enter,
   .animate-hero-title,
   .animate-hero-subtitle,
   .animate-hero-cta,
   .animate-hero-phone,
-  .animate-hero-phone-float {
+  .animate-hero-phone-float,
+  .scroll-reveal {
     opacity: 1;
     animation: none;
+    transition: none;
     transform: none;
   }
 }
