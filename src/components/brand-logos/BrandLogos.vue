@@ -29,22 +29,22 @@ const isDesktopOrTabletMode = computed(
     class="w-full font-poppins"
     :class="
       isMobileMode
-        ? 'px-4 py-8'
+        ? 'px-4'
         : isDesktopOrTabletMode
           ? 'px-4 sm:px-6 lg:px-8 py-12 lg:py-14'
-          : 'px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-14'
+          : 'px-4 sm:px-6 lg:px-8 md:py-12 lg:py-14'
     "
   >
     <div class="max-w-[1600px] mx-auto flex flex-col items-center">
       <!-- Heading -->
       <h2
-        class="font-poppins text-center tracking-tight leading-[1.35]"
+        class="font-poppins text-center tracking-tight text-[2rem] leading-[48px]"
         :class="
           isMobileMode
-            ? 'text-[18px] mb-6'
+            ? 'mb-6'
             : isDesktopOrTabletMode
-              ? 'text-2xl lg:text-[28px] mb-8'
-              : 'text-[18px] md:text-2xl lg:text-[28px] mb-6 md:mb-8'
+              ? 'mb-8'
+              : 'mb-6 md:mb-8'
         "
       >
         <span class="block text-primary font-medium">Trusted by 500+</span>

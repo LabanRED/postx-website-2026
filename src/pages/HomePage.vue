@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import HeroBanner from '../components/banner/HeroBanner.vue'
 import BrandLogos from '../components/brand-logos/BrandLogos.vue'
 import GradientCarousel from '../components/carousel/GradientCarousel.vue'
@@ -47,6 +47,31 @@ const isMobileMode = computed(() => activeDevice.value === 'mobile')
 const isDesktopOrTabletMode = computed(
   () => activeDevice.value === 'desktop' || activeDevice.value === 'tablet'
 )
+
+const proprietaryCardsRef = ref(null)
+const proprietaryCardsVisible = ref(false)
+let proprietaryObserver = null
+
+onMounted(() => {
+  if (typeof IntersectionObserver !== 'undefined' && proprietaryCardsRef.value) {
+    proprietaryObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          proprietaryCardsVisible.value = true
+          proprietaryObserver?.disconnect()
+        }
+      },
+      { threshold: 0.15 }
+    )
+    proprietaryObserver.observe(proprietaryCardsRef.value)
+  } else {
+    proprietaryCardsVisible.value = true
+  }
+})
+
+onBeforeUnmount(() => {
+  proprietaryObserver?.disconnect()
+})
 
 const proprietaryFeatures = [
   {
@@ -288,26 +313,15 @@ const businessSetupServices = [
             : 'px-4 sm:px-6 lg:px-8 pt-2 pb-10 md:pb-14'
       "
     >
-      <div class="max-w-[1600px] mx-auto">
-        <div
-          class="rounded-[30px] border border-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] flex flex-col items-center"
-          style="background: linear-gradient(180deg, #FFFFFF 0%, rgba(88, 228, 255, 0.1) 100%);"
-          :class="
-            isMobileMode
-              ? 'p-[30px] gap-[30px]'
-              : isDesktopOrTabletMode
-                ? 'px-8 py-8 lg:px-14 lg:py-9 gap-6'
-                : 'p-[30px] gap-[30px] md:px-8 md:py-8 lg:px-14 lg:py-9 md:gap-6'
-          "
-        >
+      <div class="max-w-[1600px] mx-auto flex flex-col items-center gap-[2.5rem]">
           <h2
-            class="font-poppins font-medium text-black text-center tracking-tight"
+            class="w-full font-poppins font-medium text-black tracking-tight"
             :class="
               isMobileMode
-                ? 'text-[18px] leading-[1.4]'
+                ? 'text-[2rem] leading-[1.2] text-left'
                 : isDesktopOrTabletMode
-                  ? 'text-xl lg:text-[23px] leading-[1.35]'
-                  : 'text-[18px] leading-[1.4] md:text-xl lg:text-[23px] md:leading-[1.35]'
+                  ? 'text-[2rem] leading-[1.2] text-center'
+                  : 'text-[2rem] leading-[1.2] text-left md:text-center'
             "
           >
             <template v-if="isMobileMode">
@@ -331,26 +345,31 @@ const businessSetupServices = [
           </h2>
 
           <div
+            ref="proprietaryCardsRef"
             class="w-full"
             :class="
               isMobileMode
-                ? 'flex flex-col gap-5'
+                ? 'flex flex-col gap-[20px]'
                 : isDesktopOrTabletMode
-                  ? 'flex flex-wrap items-center justify-center gap-6 lg:gap-12'
-                  : 'flex flex-col gap-5 md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-6 lg:gap-12'
+                  ? 'flex flex-wrap items-center justify-center gap-[20px]'
+                  : 'flex flex-col gap-[20px] md:flex-row md:flex-wrap md:items-center md:justify-center'
             "
           >
             <div
-              v-for="feature in proprietaryFeatures"
+              v-for="(feature, index) in proprietaryFeatures"
               :key="feature.text"
-              class="flex flex-row items-center text-left"
-              :class="
+              class="flex flex-row items-center text-left rounded-[30px] bg-white p-[30px] shadow-[0_10px_30px_rgba(0,0,0,0.06)] transition-all duration-700 ease-out"
+              :class="[
                 isMobileMode
-                  ? 'gap-4'
+                  ? 'w-full gap-4'
                   : isDesktopOrTabletMode
                     ? 'gap-3'
-                    : 'gap-4 md:gap-3'
-              "
+                    : 'w-full md:w-auto gap-4 md:gap-3',
+                proprietaryCardsVisible
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-8',
+              ]"
+              :style="{ transitionDelay: `${index * 160}ms` }"
             >
               <img
                 :src="feature.icon"
@@ -365,20 +384,12 @@ const businessSetupServices = [
                 "
               />
               <p
-                class="leading-snug"
-                :class="
-                  isMobileMode
-                    ? ''
-                    : isDesktopOrTabletMode
-                      ? 'md:text-[14px]'
-                      : 'md:text-[14px]'
-                "
+                class="font-medium !text-[1.25rem] leading-[30px]"
               >
                 {{ feature.text }}
               </p>
             </div>
           </div>
-        </div>
       </div>
     </section>
 
@@ -391,10 +402,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-5 py-8'
+          ? 'px-5'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-5 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-5 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">
@@ -459,10 +470,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-4 py-8'
+          ? 'px-4'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-4 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-4 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto flex flex-col items-center">
@@ -583,10 +594,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-4 py-8'
+          ? 'px-4'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-4 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-4 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">
@@ -608,10 +619,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-5 py-8'
+          ? 'px-5'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-5 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-5 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">
@@ -717,10 +728,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-4 py-8'
+          ? 'px-4'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-4 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-4 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">
@@ -774,10 +785,10 @@ const businessSetupServices = [
       class="w-full lg:w-[75%] lg:mx-auto font-poppins"
       :class="
         isMobileMode
-          ? 'px-5 py-8'
+          ? 'px-5'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-5 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-5 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">
@@ -870,10 +881,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-4 py-8'
+          ? 'px-4'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-4 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-4 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">
@@ -887,10 +898,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-5 py-8'
+          ? 'px-5'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-5 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-5 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">
@@ -910,10 +921,10 @@ const businessSetupServices = [
       class="w-full font-poppins"
       :class="
         isMobileMode
-          ? 'px-5 py-8'
+          ? 'px-5'
           : isDesktopOrTabletMode
             ? 'px-4 sm:px-6 lg:px-8 py-14 lg:py-20'
-            : 'px-5 sm:px-6 lg:px-8 py-8 md:py-14 lg:py-20'
+            : 'px-5 sm:px-6 lg:px-8 md:py-14 lg:py-20'
       "
     >
       <div class="max-w-[1600px] mx-auto">

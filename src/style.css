@@ -39,6 +39,10 @@
     font-size: 20px;
   }
 
+  [data-device="mobile"] section h2 {
+    font-size: 2rem !important;
+  }
+
   p {
     font-family: var(--font-poppins);
     font-weight: 400;
